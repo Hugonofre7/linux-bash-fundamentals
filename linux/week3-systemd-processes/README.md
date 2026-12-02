@@ -60,3 +60,33 @@ timedatectl status
 # Buscar zonas horarias disponibles
 timedatectl list-timezones | grep -iE "mexico|america/mexico_city"
 Observación: El sistema usa America/Mexico_City con sincronización activa (System clock synchronized: yes, NTP service: active).
+
+## Capítulo 8: Procesos y Recursos (`ps`, `top`, `nice` / `renice`, `kill`)
+
+### 1. Inspección de Procesos y Carga del Sistema
+```bash
+# Procesos del usuario ordenados por consumo de CPU
+ps -u honofre7 -o pid,ppid,ni,stat,pcpu,pmem,comm --sort=-pcpu | head -n 15
+
+# Carga promedio y tiempo de actividad
+uptime
+
+# Instantánea de top en modo batch para el usuario
+top -u honofre7 -n 1 -b | head -n 15
+
+Observación: Permite identificar jerarquía (PID/PPID), estado (STAT), prioridad (NI), espera de E/S (%Cpu(s) wa) y procesos zombi (zombie).
+
+### 2. Prioridad de Planificación y Control con Señales
+Bash
+# Iniciar proceso con prioridad baja (nice +10) en segundo plano
+nice -n 10 sleep 120 &
+PID_SLEEP=$!
+ps -p "$PID_SLEEP" -o pid,ppid,ni,stat,comm
+
+# Ajustar prioridad en caliente
+renice -n 5 -p "$PID_SLEEP"
+
+# Finalizar proceso con señal SIGTERM
+kill "$PID_SLEEP"
+ps -p "$PID_SLEEP" -o pid,ppid,ni,stat,comm || echo "Proceso $PID_SLEEP terminado correctamente"
+Observación: nice asigna la prioridad inicial, renice la modifica en ejecución y kill envía SIGTERM para una detención ordenada.
