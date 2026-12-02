@@ -37,3 +37,26 @@ sudo systemctl stop week3-heartbeat.service
 sudo systemctl disable week3-heartbeat.service
 systemctl is-active week3-heartbeat.service || true
 Observación: systemctl enable crea el enlace simbólico bajo multi-user.target.wants, y systemctl status muestra el proceso principal y subprocesos (sleep) agrupados en su cgroup.
+
+## Capítulo 7 (Parte 1): Logging (`journalctl`) y Tiempo (`timedatectl`)
+
+### 1. Consulta y Filtrado de Registros con `journalctl`
+```bash
+# Registros de una unidad específica
+journalctl -u week3-heartbeat.service --no-pager -n 15
+
+# Errores del arranque actual (-b: boot actual, -p err: prioridad err)
+journalctl -b -p err --no-pager | tail -n 15
+
+# Filtrado por ventana temporal
+journalctl --since today --no-pager | tail -n 15
+Observación: journalctl -b -p err permitió detectar un timeout de 90 segundos esperando el UUID del disco loop de práctica de la Semana 2, explicando gran parte de la demora en userspace del arranque.
+
+### 2. Zona Horaria y Sincronización del Reloj con timedatectl
+Bash
+# Estado de hora local, UTC, zona horaria y sincronización NTP
+timedatectl status
+
+# Buscar zonas horarias disponibles
+timedatectl list-timezones | grep -iE "mexico|america/mexico_city"
+Observación: El sistema usa America/Mexico_City con sincronización activa (System clock synchronized: yes, NTP service: active).
