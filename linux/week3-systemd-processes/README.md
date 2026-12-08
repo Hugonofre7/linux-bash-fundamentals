@@ -93,7 +93,6 @@ Observación: nice asigna la prioridad inicial, renice la modifica en ejecución
 
 ## Capítulo 7 (Parte 2A): Usuarios y Cuentas (`useradd`, `passwd`, `/etc/passwd`, `su`)
 
-```bash
 # Auditar identidad, grupos y entrada en /etc/passwd
 id
 grep "^honofre7:" /etc/passwd
