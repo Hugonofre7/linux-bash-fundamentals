@@ -90,3 +90,44 @@ renice -n 5 -p "$PID_SLEEP"
 kill "$PID_SLEEP"
 ps -p "$PID_SLEEP" -o pid,ppid,ni,stat,comm || echo "Proceso $PID_SLEEP terminado correctamente"
 Observación: nice asigna la prioridad inicial, renice la modifica en ejecución y kill envía SIGTERM para una detención ordenada.
+
+## Capítulo 7 (Parte 2A): Usuarios y Cuentas (`useradd`, `passwd`, `/etc/passwd`, `su`)
+
+```bash
+# Auditar identidad, grupos y entrada en /etc/passwd
+id
+grep "^honofre7:" /etc/passwd
+
+# Crear usuario de práctica con directorio home y shell bash
+sudo useradd -m -s /bin/bash sre_lab
+
+# Asignar contraseña y verificar registro y directorio home
+sudo passwd sre_lab
+grep "^sre_lab:" /etc/passwd && ls -ld /home/sre_lab
+
+# Probar sesión interactiva y volver a la sesión principal
+su - sre_lab
+exit
+
+Observación: useradd -m crea el directorio /home/sre_lab con propiedad sre_lab:sre_lab, passwd actualiza las credenciales y su - inicia un login shell en ese entorno.
+
+
+### 2. Hacer el Commit y Subir a `main`
+
+<Steps>
+  <Step subtitle="Repositorio Git" title="Ir al repositorio y revisar cambios">
+    Ejecuta en tu terminal:
+    `cd ~/Projects/linux-bash-fundamentals && git status`
+    *Verification:* Ves `linux/week3-systemd-processes/README.md` marcado como modificado.
+  </Step>
+  <Step subtitle="Git" title="Preparar, confirmar y subir el commit">
+    Ejecuta en tu terminal:
+    `git add linux/week3-systemd-processes/README.md && git commit -m "docs(week3): add user management notes with useradd and passwd" && git push origin main`
+    *Verification:* Git muestra el commit creado y `origin/main` actualizado sin errores.
+  </Step>
+  <Step subtitle="Verificación" title="Confirmar árbol de trabajo limpio">
+    Ejecuta en tu terminal:
+    `git status`
+    *Verification:* Aparece `Your branch is up to date with 'origin/main'` y no hay cambios pendientes.
+  </Step>
+</Steps>
