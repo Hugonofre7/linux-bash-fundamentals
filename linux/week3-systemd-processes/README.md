@@ -113,7 +113,7 @@ Observación: useradd -m crea el directorio /home/sre_lab con propiedad sre_lab:
 
 ### 2. Hacer el Commit y Subir a `main`
 
-<Steps>
+<>
   <Step subtitle="Repositorio Git" title="Ir al repositorio y revisar cambios">
     Ejecuta en tu terminal:
     `cd ~/Projects/linux-bash-fundamentals && git status`
@@ -129,4 +129,17 @@ Observación: useradd -m crea el directorio /home/sre_lab con propiedad sre_lab:
     `git status`
     *Verification:* Aparece `Your branch is up to date with 'origin/main'` y no hay cambios pendientes.
   </Step>
-</Steps>
+
+## Capítulo 7 (Parte 2B): Tareas Programadas con `crontab`
+
+# Editar o listar tareas programadas del usuario actual
+crontab -e
+crontab -l
+
+# Ejemplo de ejecución cada minuto (minuto hora día_mes mes día_semana)
+# * * * * * date -Iseconds >> /tmp/sre_lab_cron.log
+
+# Eliminar la tabla de cron del usuario actual
+crontab -r
+
+Observación: cron evalúa los cinco campos de tiempo según la hora y zona horaria del sistema (America/Mexico_City), por lo que conviene usar rutas absolutas y limpiar reglas de prueba al terminar.
