@@ -143,3 +143,38 @@ crontab -l
 crontab -r
 
 Observación: cron evalúa los cinco campos de tiempo según la hora y zona horaria del sistema (America/Mexico_City), por lo que conviene usar rutas absolutas y limpiar reglas de prueba al terminar.
+
+## Anexo Práctico: Acceso Remoto por SSH y Resolución de Problemas (`openssh-server`, `apt`, `ss`)
+
+### 1. Diagnóstico Inicial (`Connection refused`)
+Al intentar conectar desde macOS (`ssh -p 2222 honofre7@192.***.**.*`), la VM rechazó la conexión porque el servidor SSH no estaba instalado ni escuchando.
+
+```bash
+# Verificar estado del servicio y puertos abiertos en la VM
+systemctl status ssh --no-pager -l
+ss -tlnp | grep -E '22|2222'
+
+# Confirmar si openssh-server está instalado (solo estaba openssh-client)
+dpkg -l | grep -E 'openssh-server|ssh'
+
+### 2. Resolución de Bloqueo en apt update e Instalación de openssh-server
+sudo apt update falló inicialmente por falta de clave pública (NO_PUBKEY) en el repositorio externo google-cloud-sdk.list, deteniendo la instalación.
+
+Bash
+# Deshabilitar temporalmente el repositorio externo sin firma válida
+sudo mv /etc/apt/sources.list.d/google-cloud-sdk.list /etc/apt/sources.list.d/google-cloud-sdk.list.disabled
+
+# Actualizar índices, instalar servidor SSH y habilitarlo en el arranque
+sudo apt update
+sudo apt install -y openssh-server
+sudo systemctl enable --now ssh
+
+# Confirmar que el servicio está activo y escuchando en el puerto 22
+systemctl is-active ssh
+ss -tlnp | grep -E '22|2222'
+
+### 3. Conexión SSH desde macOS
+Bash
+# Conectar por el puerto estándar 22
+ssh honofre7@192.***.**.*
+Observación: Conectarse por SSH desde la terminal nativa de macOS evita depender del portapapeles compartido de la ventana gráfica de la máquina virtual.
