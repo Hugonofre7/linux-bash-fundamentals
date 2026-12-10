@@ -23,3 +23,10 @@ chmod +x bash/sys_check.sh
 
 # Comprobación de código de salida en ruta inexistente
 ./bash/sys_check.sh /ruta/inexistente || echo "Codigo de salida: $?"
+
+## `check_paths.sh`
+Revisa una lista de rutas mediante un arreglo y un bucle `for`, acumulando las faltantes y devolviendo código `1` si alguna no existe.
+
+```bash
+chmod +x bash/check_paths.sh
+./bash/check_paths.sh || echo "Codigo de salida: $?"
