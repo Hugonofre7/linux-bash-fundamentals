@@ -30,3 +30,9 @@ Revisa una lista de rutas mediante un arreglo y un bucle `for`, acumulando las f
 ```bash
 chmod +x bash/check_paths.sh
 ./bash/check_paths.sh || echo "Codigo de salida: $?"
+
+## `check_paths_fn.sh`
+Encapsula la comprobación de cada ruta en la función `check_single_path` con variables `local`, conservando el conteo de rutas faltantes y el código de salida `1`.
+
+chmod +x bash/check_paths_fn.sh
+./bash/check_paths_fn.sh || echo "Codigo de salida: $?"
