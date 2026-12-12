@@ -178,3 +178,9 @@ Bash
 # Conectar por el puerto estándar 22
 ssh honofre7@192.***.**.*
 Observación: Conectarse por SSH desde la terminal nativa de macOS evita depender del portapapeles compartido de la ventana gráfica de la máquina virtual.
+
+## Anexo Práctico: Validación del Capítulo 8 (Usuarios, Grupos, Permisos y `crontab`)
+
+* **Identidad y grupos (`id`, `groups`, `/etc/passwd`):** Verificación de membresía en `sudo`, `adm` y `docker`.
+* **Acceso por grupo a logs:** `/var/log/syslog` (`-rw-r----- syslog adm`) permite lectura directa al usuario por pertenecer al grupo `adm` sin requerir `sudo`.
+* **Sintaxis de `crontab`:** Uso de los 5 campos de tiempo (`minuto hora día_mes mes día_semana`) y rutas absolutas (por ejemplo, `0 6 * * 1-5 /home/honofre7/scripts/sys_check.sh`).
