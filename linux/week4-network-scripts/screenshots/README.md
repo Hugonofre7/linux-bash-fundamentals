@@ -15,3 +15,12 @@ Entorno de pruebas: VM Ubuntu `Desarrollo01` (`192.XXX.XX.4`), conectada por SSH
 * **Resolución DNS (`dig` y `resolvectl`):**
   * `dig +short google.com` resuelve correctamente (`192.XXX.XX.XXX`).
   * Servidor DNS actual (`Current DNS Server`): `192.XXX.XX.X` (con respaldo `fe**::****:****:****:****`).
+
+## Capítulo 9 (Parte 2) y Capítulo 10: Sockets (`ss`) y Servicios de Red (`systemd`)
+
+- **Puertos y sockets (`ss -tulpn` / `sudo ss -tulpn`):**
+  - Sin `sudo` se listan puertos TCP (`LISTEN`) y UDP (`UNCONN`), pero la columna `Process` permanece vacía en sockets de servicios del sistema.
+  - Con `sudo ss -tulpn` se identifican procesos y PIDs: `sshd` (PID `1338`) y `systemd` (PID `1`) en TCP `:22` (`0.0.0.0` y `[::]`), `systemd-resolve` en `:XX` (`127.X.X.XX%lo` y `127.X.X.XX`), `avahi-daemon` en UDP `:XXXX` y puertos altos, `chronyd` en `127.X.X.X:XXX` / `[::1]:XXX`, y `NetworkManager` en UDP `:XXX`.
+- **Servicios gestionados por `systemd`:**
+  - `systemctl is-active ssh systemd-resolved chronyd` confirma las tres unidades en estado `active`.
+  - `systemctl status ssh` muestra `enabled`, `active (running)`, `Main PID: 1338` y `TriggeredBy: ssh.socket`.
