@@ -24,3 +24,9 @@ Entorno de pruebas: VM Ubuntu `Desarrollo01` (`192.XXX.XX.4`), conectada por SSH
 - **Servicios gestionados por `systemd`:**
   - `systemctl is-active ssh systemd-resolved chronyd` confirma las tres unidades en estado `active`.
   - `systemctl status ssh` muestra `enabled`, `active (running)`, `Main PID: 1338` y `TriggeredBy: ssh.socket`.
+
+## Capítulo 10: Servicios de Red con `systemd` y `journalctl`
+
+- **Servicios y sockets activos:** `systemctl list-units --type=service --state=running` y `systemctl list-sockets --state=listening` muestran demonios en ejecución (`ssh.service`, `chrony.service`, `systemd-resolved.service`, `NetworkManager.service`, `docker.service`) y sockets en escucha.
+- **Bitácora por unidad:** `journalctl -u ssh.service -n 15 --no-pager` expone arranques, puertos de escucha, transiciones entre arranques (`-- Boot --`) y aperturas de sesión.
+- **Gestión y verificación:** `systemctl status chrony.service`, `sudo systemctl reload-or-restart chrony.service` y `systemctl is-active chrony.service` confirman el estado `active` del servicio de tiempo.
