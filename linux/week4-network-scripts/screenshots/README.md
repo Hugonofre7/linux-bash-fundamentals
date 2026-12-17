@@ -30,3 +30,10 @@ Entorno de pruebas: VM Ubuntu `Desarrollo01` (`192.XXX.XX.4`), conectada por SSH
 - **Servicios y sockets activos:** `systemctl list-units --type=service --state=running` y `systemctl list-sockets --state=listening` muestran demonios en ejecución (`ssh.service`, `chrony.service`, `systemd-resolved.service`, `NetworkManager.service`, `docker.service`) y sockets en escucha.
 - **Bitácora por unidad:** `journalctl -u ssh.service -n 15 --no-pager` expone arranques, puertos de escucha, transiciones entre arranques (`-- Boot --`) y aperturas de sesión.
 - **Gestión y verificación:** `systemctl status chrony.service`, `sudo systemctl reload-or-restart chrony.service` y `systemctl is-active chrony.service` confirman el estado `active` del servicio de tiempo.
+
+### Ejemplos de uso de `bash/net_check.sh`
+
+```bash
+./bash/net_check.sh
+./bash/net_check.sh example.com chrony.service
+./bash/net_check.sh ejemplo-invalido.test servicio-inexistente.service
