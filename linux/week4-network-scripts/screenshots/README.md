@@ -37,3 +37,18 @@ Entorno de pruebas: VM Ubuntu `Desarrollo01` (`192.XXX.XX.4`), conectada por SSH
 ./bash/net_check.sh
 ./bash/net_check.sh example.com chrony.service
 ./bash/net_check.sh ejemplo-invalido.test servicio-inexistente.service
+
+## Capítulo 11 (Parte 2): Script de Mantenimiento (Disco, Logs y Resumen)
+
+- **Script creado:** `bash/maintenance.sh`
+- **Validación en `Desarrollo01`:**
+  - Uso de disco en `/` (`df -h /`): `11%` (`20G` / `195G`), dentro del umbral por defecto (`80%`) y de prueba (`50%`).
+  - Servicios verificados con `systemctl is-active --quiet`: `ssh.service`, `chrony.service` y `systemd-resolved.service` activos.
+  - Revisión de errores recientes con `journalctl -p err -n <N> --no-pager` y registro continuo en `maintenance.log` mediante `tee -a`.
+  - Resumen con contadores de advertencias/errores y códigos de salida diferenciados (`0` saludable, `2` crítico).
+
+### Ejemplos de uso de `bash/maintenance.sh`
+
+./bash/maintenance.sh
+./bash/maintenance.sh 50 5
+tail -n 20 ~/scripts/maintenance.log
