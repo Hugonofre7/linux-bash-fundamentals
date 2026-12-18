@@ -33,7 +33,6 @@ Entorno de pruebas: VM Ubuntu `Desarrollo01` (`192.XXX.XX.4`), conectada por SSH
 
 ### Ejemplos de uso de `bash/net_check.sh`
 
-```bash
 ./bash/net_check.sh
 ./bash/net_check.sh example.com chrony.service
 ./bash/net_check.sh ejemplo-invalido.test servicio-inexistente.service
